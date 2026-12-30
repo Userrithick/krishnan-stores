@@ -26,15 +26,9 @@ export default function App() {
   const [showOtp, setShowOtp] = useState(false);
   const [address, setAddress] = useState(saved.address || DEFAULT_ADDRESS);
   const [orders, setOrders] = useState(saved.orders || []);
-  const [cart, setCart] = useState(
-    saved.cart || {
-      1: 1, // Apple (Kashmir)
-      2: 1, // Banana (Robusta)
-      3: 2, // Amul Taaza Milk
-      4: 1, // Aashirvaad Atta
-    }
-  );
+  const [cart, setCart] = useState(saved.cart || {});
   const [lastOrder, setLastOrder] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('all');
 
   useEffect(() => {
     localStorage.setItem(
@@ -87,7 +81,15 @@ export default function App() {
     setScreen('checkout');
   };
 
+  const handleSelectCategory = (categoryId) => {
+    setSelectedCategory(categoryId);
+    setScreen('home');
+  };
+
   const handleChangeTab = (tab) => {
+    if (tab === 'home') {
+      setSelectedCategory('all');
+    }
     setScreen(tab);
   };
 
@@ -97,12 +99,13 @@ export default function App() {
     setCart({});
     setOrders([]);
     setAddress(DEFAULT_ADDRESS);
+    setSelectedCategory('all');
     setScreen('login');
   };
 
   return (
-    <div className="min-h-screen bg-gray-200 flex justify-center">
-      <div className="w-full max-w-[430px] min-h-screen bg-white shadow-2xl relative overflow-x-hidden">
+    <div className="min-h-screen bg-slate-300/70 flex justify-center">
+      <div className="w-full max-w-[430px] min-h-screen bg-[#EEF2F6] shadow-2xl relative overflow-x-hidden">
         {screen === 'login' && (
           <LoginScreen onContinue={handleContinueFromLogin} />
         )}
@@ -119,6 +122,8 @@ export default function App() {
           <HomeScreen
             cart={cart}
             address={address}
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
             onUpdateCart={handleUpdateCart}
             onGoToCheckout={() => setScreen('checkout')}
             onChangeTab={handleChangeTab}
@@ -127,7 +132,7 @@ export default function App() {
 
         {screen === 'categories' && (
           <CategoriesScreen
-            onSelectCategory={() => setScreen('home')}
+            onSelectCategory={handleSelectCategory}
             onChangeTab={handleChangeTab}
           />
         )}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Krishnan Stores</string>
+    <string name="title_activity_main">Krishnan Stores</string>
+    <string name="package_name">com.krishnanstores.app</string>
+    <string name="custom_url_scheme">com.krishnanstores.app</string>
+</resources>
