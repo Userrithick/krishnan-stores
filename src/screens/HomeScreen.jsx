@@ -120,7 +120,7 @@ export default function HomeScreen({
           {/* Categories Grid */}
           <section>
             <div className="flex items-center justify-between mb-3 px-1">
-              <h3 className="text-base font-bold text-slate-900">Categorie</h3>
+              <h3 className="text-base font-bold text-slate-900">Categories</h3>
               {selectedCategory !== 'all' ? (
                 <button
                   type="button"
